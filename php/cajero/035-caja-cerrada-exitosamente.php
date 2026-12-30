@@ -1,0 +1,183 @@
+<?php
+// CafeTech - Corte y Cierre de Caja
+// Interfaz del prototipo pasada a PHP (HTML5 + CSS + JS en este mismo archivo).
+// Solo es la interfaz: no tiene funcion ni conexion a base de datos.
+?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CafeTech - Corte y Cierre de Caja</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#eef1f6;color:#16233a;min-height:100vh}
+a{text-decoration:none}
+/* ===== Acceso ===== */
+.acceso{display:flex;min-height:100vh}
+.acceso-izq{width:41.6%;background:#173a63;color:#fff;padding:56px 48px;position:relative;overflow:hidden}
+.acceso-izq::before,.acceso-izq::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.06)}
+.acceso-izq::before{width:340px;height:340px;top:-120px;right:-110px}
+.acceso-izq::after{width:300px;height:300px;bottom:-140px;left:-120px}
+.logo{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.logo .ct{background:#f5a800;color:#173a63;font-weight:bold;font-size:13px;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.logo span{font-size:20px;font-weight:bold;color:#fff}
+.acceso-izq h1{font-size:34px;line-height:1.25;margin-top:120px;position:relative;z-index:1}
+.acceso-izq h1 em{font-style:normal;color:#f5a800;display:block}
+.acceso-izq .sub{margin-top:18px;font-size:13px;color:#c7d3e6;position:relative;z-index:1}
+.acceso-izq .escuela{position:absolute;bottom:34px;left:48px;font-size:11px;color:#c7d3e6;z-index:1}
+.acceso-der{flex:1;display:flex;align-items:center;justify-content:center;padding:32px;position:relative}
+.tarjeta-acceso{background:#fff;border-radius:16px;box-shadow:0 3px 0 #dde3ec;width:100%;max-width:380px;padding:30px 30px 44px}
+.tarjeta-acceso h2{font-size:22px;margin-bottom:6px}
+.tarjeta-acceso p{font-size:12px;color:#7a8699;margin-bottom:26px}
+.btn-grande{display:block;text-align:center;background:#1d3f68;color:#fff;font-weight:bold;font-size:14px;padding:14px;border-radius:24px;margin-top:44px;border:none;width:100%;cursor:pointer}
+/* ===== Layout con menu lateral ===== */
+.layout{display:flex;min-height:100vh}
+.menu{width:210px;background:#0f2c4e;color:#c7d3e6;display:flex;flex-direction:column;padding:22px 12px;flex-shrink:0}
+.menu nav{margin-top:26px;display:flex;flex-direction:column;gap:6px}
+.menu nav a{color:#c7d3e6;font-size:12px;padding:9px 12px 9px 26px;border-radius:8px;position:relative}
+.menu nav a::before{content:"";width:6px;height:6px;border-radius:50%;background:#8fa5c0;position:absolute;left:12px;top:50%;transform:translateY(-50%)}
+.menu nav a.activo{background:#1d3f68;color:#fff;font-weight:bold;box-shadow:inset 3px 0 0 #f5a800}
+.menu nav a.activo::before{background:#f5a800}
+.menu .cerrar{margin-top:auto;color:#f5a800;font-size:12px;font-weight:bold;padding:8px 10px}
+.principal{flex:1;display:flex;flex-direction:column;min-width:0}
+.encabezado{background:#fff;border-bottom:2px solid #f5a800;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.encabezado h2{font-size:22px}
+.encabezado small{color:#7a8699;font-size:11px}
+.rol{background:#eef1f6;border-radius:20px;padding:6px 90px 6px 8px;font-size:11px;font-weight:bold;display:flex;align-items:center;gap:7px}
+.rol .avatar{background:#1d3f68;color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px}
+.contenido{padding:16px 24px 8px;flex:1;display:flex;flex-direction:column}
+.pie{text-align:right;font-size:9px;color:#9aa6b8;padding:4px 24px 8px;letter-spacing:.4px}
+.tarjeta{background:#fff;border-radius:16px;box-shadow:0 3px 0 #dde3ec;padding:22px 24px;flex:1}
+/* ===== Formularios ===== */
+.campo{margin-bottom:18px}
+.campo label{display:block;font-size:11px;font-weight:bold;color:#7a8699;margin-bottom:6px}
+.campo input{width:100%;max-width:450px;background:#f7f9fc;border:1px solid #d7dee9;border-radius:9px;padding:9px 12px;font-size:13px;color:#16233a}
+.campo.ancho input{max-width:none}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.fila .campo input{max-width:none}
+.campo.error label{color:#c0392b}
+.campo.error input{background:#fdecea;border-color:#c0392b}
+.revisa{color:#c0392b;font-size:10px;font-weight:bold;margin-top:5px}
+.banner-error{background:#fdecea;color:#c0392b;font-size:12px;font-weight:bold;border-radius:7px;padding:6px 12px;margin-bottom:10px}
+.banner-aviso{background:#fdf3e0;color:#b97a06;font-size:12px;font-weight:bold;border-radius:7px;padding:6px 12px;margin-bottom:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid #1d3f68;color:#1d3f68;background:#fff;font-size:11px;font-weight:bold;padding:7px 16px;border-radius:18px;cursor:pointer}
+.chip.activo{background:#1d3f68;color:#fff}
+.btn{display:inline-block;background:#1d3f68;color:#fff;font-weight:bold;font-size:13px;padding:11px 22px;border-radius:22px;border:none;cursor:pointer;margin-top:8px}
+.btn-secundario{display:inline-block;background:#fff;color:#1d3f68;border:1.5px solid #1d3f68;font-weight:bold;font-size:13px;padding:10px 22px;border-radius:22px;cursor:pointer;margin-top:8px}
+.btn-rojo{display:inline-block;background:#fff;color:#c0392b;border:1.5px solid #c0392b;font-weight:bold;font-size:13px;padding:10px 22px;border-radius:22px;cursor:pointer;margin-top:8px}
+.nota{font-size:12px;color:#1d3f68;margin:14px 0 6px}
+/* ===== Panel de inicio ===== */
+.contenido h3{font-size:16px;margin:4px 0 16px}
+.rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.opcion{background:#fff;border-radius:16px;box-shadow:0 3px 0 #dde3ec;padding:18px;min-height:118px;display:flex;flex-direction:column}
+.opcion .icono{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;margin-bottom:14px}
+.opcion .icono.ambar{background:#f5a800;color:#fff}
+.opcion .icono.azul{background:#1d3f68;color:#fff}
+.opcion strong{font-size:13px;color:#16233a}
+.opcion .abrir{margin-top:auto;font-size:11px;font-weight:bold;color:#1d3f68}
+/* ===== Nueva venta ===== */
+.venta{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;flex:1}
+.venta .tarjeta h4{font-size:14px;margin-bottom:16px}
+.productos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.producto{background:#f2f5fa;border:1px solid #d7dee9;border-radius:14px;padding:16px}
+.producto strong{font-size:15px;display:block}
+.producto .precio{color:#1d3f68;font-weight:bold;font-size:14px;margin:4px 0 22px}
+.producto .btn{display:block;text-align:center;margin-top:0;padding:10px}
+.linea-venta{display:flex;justify-content:space-between;align-items:center}
+.linea-venta strong{font-size:13px}
+.cantidad{display:flex;align-items:center;gap:12px;margin-top:8px}
+.cantidad button{width:28px;height:28px;border-radius:50%;border:1.5px solid #1d3f68;background:#fff;color:#1d3f68;font-weight:bold;cursor:pointer}
+.cantidad .quitar{margin-left:auto;color:#c0392b;font-size:12px;font-weight:bold}
+hr{border:none;border-top:1px solid #d7dee9;margin:16px 0}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.total strong{font-size:15px}
+.total .monto{font-size:24px;font-weight:bold;color:#1d3f68}
+.columna{display:flex;flex-direction:column}
+/* ===== Tablas ===== */
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:#1d3f68;color:#fff;text-align:left;padding:11px 14px}
+th:first-child{border-radius:9px 0 0 9px}
+th:last-child{border-radius:0 9px 9px 0}
+td{padding:11px 14px;border-bottom:1px solid #e3e9f2}
+tr.seleccionada td{background:#fdf3d7;box-shadow:inset 4px 0 0 #f5a800}
+.disponible{color:#1e8449;font-weight:bold}
+.acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.acciones .btn,.acciones .btn-secundario,.acciones .btn-rojo{margin-top:0}
+/* ===== Ticket y comanda ===== */
+.ticket{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px}
+.ticket .caja{border:1px solid #d7dee9;border-radius:14px;padding:18px;background:#f7f9fc}
+.ticket h4{font-size:14px;margin-bottom:12px}
+.ticket p{font-size:13px;margin-bottom:8px;color:#33415c}
+/* ===== Ventana de aviso (exito / error) ===== */
+.fondo-aviso{background:#cfd6e2;flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.aviso{background:#fff;border-radius:16px;box-shadow:0 3px 0 #b9c2d2;width:100%;max-width:420px;min-height:300px;padding:34px 30px 30px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.aviso .circulo{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;color:#fff;margin-bottom:18px}
+.aviso .circulo.exito{background:#1e8449}
+.aviso .circulo.alerta{background:#f5a800}
+.aviso h3{font-size:17px;margin-bottom:10px}
+.aviso p{font-size:12px;color:#7a8699}
+.aviso .botones{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.aviso .ver-roles{display:flex;justify-content:space-between;width:100%;margin-top:16px}
+.aviso .ver-roles a{font-size:10px;font-weight:bold;color:#1d3f68}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="menu">
+    <div class="logo"><div class="ct">CT</div><span>CafeTech</span></div>
+    <nav>
+      <a href="005-panel-de-inicio.php">Inicio</a>
+      <a href="008-apertura-de-caja.php">Abrir caja</a>
+      <a href="015-nueva-venta.php">Registrar venta</a>
+      <a href="028-ventas-del-turno.php">Ventas del turno</a>
+      <a href="029-disponibilidad-de-platillos.php">Disponibilidad de platillos</a>
+      <a href="034-corte-y-cierre-de-caja.php" class="activo">Corte y cierre de caja</a>
+      <a href="012-buzon-de-quejas-y-sugerencias.php">Quejas y sugerencias</a>
+    </nav>
+    <a class="cerrar" href="../index.php">Cerrar sesión</a>
+  </aside>
+  <div class="principal">
+    <header class="encabezado">
+      <div><h2>Corte y Cierre de Caja</h2><small>Cafetería escolar · TESCo</small></div>
+      <div class="rol"><div class="avatar">C</div>Cajero</div>
+    </header>
+    <main class="fondo-aviso"><section class="aviso">
+      <div class="circulo exito">✓</div>
+      <h3>Caja cerrada exitosamente</h3>
+      
+      <div class="botones"><a class="btn" href="005-panel-de-inicio.php">Aceptar</a></div>
+    </section></main>
+    <footer class="pie">INTERFAZ 035 · R5 FN 13</footer>
+  </div>
+</div>
+
+<script>
+// Solo comportamiento visual de la interfaz (sin funcion de sistema):
+// marca la opcion elegida en los grupos de botones tipo chip.
+document.querySelectorAll('.chips').forEach(function(grupo){
+  grupo.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      grupo.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('activo'); });
+      chip.classList.add('activo');
+    });
+  });
+});
+// Botones + y - de cantidad en la venta actual (solo cambia el numero en pantalla).
+var menos = document.getElementById('btn-menos');
+var mas = document.getElementById('btn-mas');
+var cantidad = document.getElementById('cantidad');
+if (menos && mas && cantidad) {
+  menos.addEventListener('click', function(){
+    var n = parseInt(cantidad.textContent, 10);
+    if (n > 1) cantidad.textContent = n - 1;
+  });
+  mas.addEventListener('click', function(){
+    cantidad.textContent = parseInt(cantidad.textContent, 10) + 1;
+  });
+}
+</script>
+
+</body>
+</html>
