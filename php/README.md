@@ -32,12 +32,12 @@ cafetech-php/
 ├── cajero/                    (13 interfaces)
 ├── almacen/                   (11 interfaces)
 ├── gerente/                   (16 interfaces)
-└── assets/
+└── estilos/
     ├── css/
     │   └── estilos.css        (todos los estilos)
     └── js/
         └── emergentes.js      (ventanas emergentes y alertas)
 ```
 
-Cada `.php` trae solo su HTML y enlaza el CSS y el JS de `assets/`,
+Cada `.php` trae solo su HTML y enlaza el CSS y el JS de `estilos/`,
 para que el código no se vea amontonado.

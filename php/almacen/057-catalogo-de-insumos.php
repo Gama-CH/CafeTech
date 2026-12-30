@@ -1,6 +1,6 @@
 <?php
 // CafeTech - Catálogo de Insumos (Almacen y cocina)
-// Interfaz del prototipo en PHP: HTML aqui, estilos en assets/css y JS en assets/js.
+// Interfaz del prototipo en PHP: HTML aqui, estilos en estilos/css y JS en estilos/js.
 // Solo es la interfaz: no tiene funcion ni conexion a base de datos.
 ?>
 <!DOCTYPE html>
@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CafeTech - Catálogo de Insumos</title>
-<link rel="stylesheet" href="../assets/css/estilos.css">
+<link rel="stylesheet" href="../estilos/css/estilos.css">
 </head>
 <body>
 <div class="layout">
@@ -43,6 +43,6 @@
     </section></div>
 
 <div class="modal-fondo" id="modal-061"><section class="aviso"><div class="circulo exito">✓</div><h3>Producto desactivado exitosamente</h3><div class="botones"><a class="btn" href="057-catalogo-de-insumos.php">Aceptar</a></div></section></div>
-<script src="../assets/js/emergentes.js"></script>
+<script src="../estilos/js/emergentes.js"></script>
 </body>
 </html>

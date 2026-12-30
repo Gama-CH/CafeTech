@@ -1,6 +1,6 @@
 <?php
 // CafeTech - Márgenes de Seguridad (Gerente / Administrador)
-// Interfaz del prototipo en PHP: HTML aqui, estilos en assets/css y JS en assets/js.
+// Interfaz del prototipo en PHP: HTML aqui, estilos en estilos/css y JS en estilos/js.
 // Solo es la interfaz: no tiene funcion ni conexion a base de datos.
 ?>
 <!DOCTYPE html>
@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CafeTech - Márgenes de Seguridad</title>
-<link rel="stylesheet" href="../assets/css/estilos.css">
+<link rel="stylesheet" href="../estilos/css/estilos.css">
 </head>
 <body>
 <div class="layout">
@@ -37,6 +37,6 @@
     <footer class="pie">INTERFAZ 121 · R17 FN 8–9</footer>
   </div>
 </div>
-<script src="../assets/js/emergentes.js"></script>
+<script src="../estilos/js/emergentes.js"></script>
 </body>
 </html>
