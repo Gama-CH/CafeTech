@@ -121,6 +121,11 @@ tr.seleccionada td{background:#fdf3d7;box-shadow:inset 4px 0 0 #f5a800}
 .aviso .botones{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .aviso .ver-roles{display:flex;justify-content:space-between;width:100%;margin-top:16px}
 .aviso .ver-roles a{font-size:10px;font-weight:bold;color:#1d3f68}
+
+/* ===== Ventana emergente de aviso ===== */
+.modal-fondo{display:none;position:fixed;inset:0;background:rgba(90,105,130,.55);z-index:50;align-items:center;justify-content:center;padding:24px}
+.modal-fondo.abierto{display:flex}
+.modal-fondo .aviso{min-height:0;max-width:420px}
 </style>
 </head>
 <body>
@@ -143,7 +148,7 @@ tr.seleccionada td{background:#fdf3d7;box-shadow:inset 4px 0 0 #f5a800}
       <div><h2>Cobro de Venta</h2><small>Cafetería escolar · TESCo</small></div>
       <div class="rol"><div class="avatar">C</div>Cajero</div>
     </header>
-    <main class="contenido"><section class="tarjeta"><div class="fila"><div class="campo"><label>Método de pago</label><div class="chips"><button type="button" class="chip activo">Efectivo</button><button type="button" class="chip">Tarjeta</button><button type="button" class="chip">Digital</button></div></div><div class="campo"><label>Total</label><input type="text" value="$60.00"></div></div><div class="fila"><div class="campo"><label>Monto recibido</label><input type="text" value="$100.00"></div><div class="campo"><label>Cambio</label><input type="text" value="$40.00"></div></div><a class="btn" href="018-venta-registrada-exitosamente.php">Confirmar cobro</a></section></main>
+    <main class="contenido"><section class="tarjeta"><div class="fila"><div class="campo"><label>Método de pago</label><div class="chips"><button type="button" class="chip activo">Efectivo</button><button type="button" class="chip">Tarjeta</button><button type="button" class="chip">Digital</button></div></div><div class="campo"><label>Total</label><input type="text" value="$60.00"></div></div><div class="fila"><div class="campo"><label>Monto recibido</label><input type="text" value="$100.00"></div><div class="campo"><label>Cambio</label><input type="text" value="$40.00"></div></div><a class="btn" href="#" data-abrir-modal="modal-018">Confirmar cobro</a></section></main>
     <footer class="pie">INTERFAZ 017 · R3 FN 12–13</footer>
   </div>
 </div>
@@ -174,5 +179,73 @@ if (menos && mas && cantidad) {
 }
 </script>
 
+<div class="modal-fondo" id="modal-018"><section class="aviso">
+      <div class="circulo exito">✓</div>
+      <h3>Venta registrada exitosamente</h3>
+      
+      <div class="botones"><a class="btn" href="023-ticket-de-venta-y-comanda.php">Aceptar</a></div>
+    </section></div>
+
+<script>
+// Ventanas emergentes: los mensajes de aviso se muestran sobre la misma
+// pantalla, sin abrir otra pagina.
+document.querySelectorAll('[data-abrir-modal]').forEach(function(boton){
+  boton.addEventListener('click', function(e){
+    e.preventDefault();
+    var modal = document.getElementById(boton.getAttribute('data-abrir-modal'));
+    if (modal) modal.classList.add('abierto');
+  });
+});
+document.querySelectorAll('.modal-fondo').forEach(function(modal){
+  modal.addEventListener('click', function(e){
+    if (e.target === modal) modal.classList.remove('abierto');
+  });
+});
+</script>
+
+<script>
+// Alertas de error en la misma ventana: si un campo va vacio, sin llenar
+// (Escribir...) o con monto negativo, sale la ventana emergente de error
+// en vez de avanzar a otra pantalla.
+(function(){
+  var fondo = document.createElement('div');
+  fondo.className = 'modal-fondo';
+  fondo.id = 'modal-error';
+  fondo.innerHTML = '<section class="aviso">' +
+    '<div class="circulo alerta">!</div>' +
+    '<h3 id="modal-error-titulo">Datos incorrectos o incompletos</h3>' +
+    '<p>Se marcan los campos faltantes.</p>' +
+    '<div class="botones"><a class="btn" href="#" id="modal-error-cerrar">Corregir datos</a></div>' +
+    '</section>';
+  document.body.appendChild(fondo);
+  fondo.addEventListener('click', function(e){
+    if (e.target === fondo) fondo.classList.remove('abierto');
+  });
+  document.getElementById('modal-error-cerrar').addEventListener('click', function(e){
+    e.preventDefault();
+    fondo.classList.remove('abierto');
+  });
+  function hayError(){
+    var campos = document.querySelectorAll('.tarjeta input, .tarjeta-acceso input');
+    for (var i = 0; i < campos.length; i++) {
+      var valor = campos[i].value.trim();
+      if (valor === '' || valor === 'Escribir…' || /^\-\d/.test(valor)) return true;
+    }
+    return false;
+  }
+  document.querySelectorAll('a.btn, a.btn-grande').forEach(function(boton){
+    boton.addEventListener('click', function(e){
+      if (hayError()) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        document.querySelectorAll('.modal-fondo.abierto').forEach(function(m){
+          m.classList.remove('abierto');
+        });
+        fondo.classList.add('abierto');
+      }
+    }, true);
+  });
+})();
+</script>
 </body>
 </html>

@@ -128,6 +128,11 @@ tr.seleccionada td{background:#fdf3d7;box-shadow:inset 4px 0 0 #f5a800}
 .estado.activo{background:#e8f6ee;color:#1e8449}
 .total-reporte{font-size:14px;font-weight:bold;color:#1d3f68;margin:16px 0 6px}
 .filtros{font-size:11px;color:#7a8699;margin-top:12px}
+
+/* ===== Ventana emergente de aviso ===== */
+.modal-fondo{display:none;position:fixed;inset:0;background:rgba(90,105,130,.55);z-index:50;align-items:center;justify-content:center;padding:24px}
+.modal-fondo.abierto{display:flex}
+.modal-fondo .aviso{min-height:0;max-width:420px}
 </style>
 </head>
 <body>
@@ -150,7 +155,7 @@ tr.seleccionada td{background:#fdf3d7;box-shadow:inset 4px 0 0 #f5a800}
       <div><h2>Registro de Mermas</h2><small>Cafetería escolar · TESCo</small></div>
       <div class="rol"><div class="avatar">A</div>Almacén y cocina</div>
     </header>
-    <main class="contenido"><section class="tarjeta"><div class="fila"><div class="campo"><label>Insumo</label><input type="text" value="Leche"></div><div class="campo"><label>Cantidad</label><input type="text" value="1 L"></div></div><div class="fila"><div class="campo"><label>Motivo</label><div class="chips"><button type="button" class="chip activo">Caducidad</button><button type="button" class="chip">Derrame</button><button type="button" class="chip">Preparación</button></div></div><div class="campo"><label>Observaciones</label><input type="text" value="Envase dañado"></div></div><a class="btn" href="040-merma-registrada-exitosamente.php">Registrar</a></section></main>
+    <main class="contenido"><section class="tarjeta"><div class="fila"><div class="campo"><label>Insumo</label><input type="text" value="Leche"></div><div class="campo"><label>Cantidad</label><input type="text" value="1 L"></div></div><div class="fila"><div class="campo"><label>Motivo</label><div class="chips"><button type="button" class="chip activo">Caducidad</button><button type="button" class="chip">Derrame</button><button type="button" class="chip">Preparación</button></div></div><div class="campo"><label>Observaciones</label><input type="text" value="Envase dañado"></div></div><a class="btn" href="#" data-abrir-modal="modal-040">Registrar</a></section></main>
     <footer class="pie">INTERFAZ 039 · R7–R8 R7 FN 6–9</footer>
   </div>
 </div>
@@ -178,6 +183,74 @@ if (menos && mas && cantidad) {
     cantidad.textContent = parseInt(cantidad.textContent, 10) + 1;
   });
 }
+</script>
+<div class="modal-fondo" id="modal-040"><section class="aviso">
+      <div class="circulo exito">✓</div>
+      <h3>Merma registrada exitosamente</h3>
+      
+      <div class="botones"><a class="btn" href="006-panel-de-inicio.php">Aceptar</a></div>
+    </section></div>
+
+<script>
+// Ventanas emergentes: los mensajes de aviso se muestran sobre la misma
+// pantalla, sin abrir otra pagina.
+document.querySelectorAll('[data-abrir-modal]').forEach(function(boton){
+  boton.addEventListener('click', function(e){
+    e.preventDefault();
+    var modal = document.getElementById(boton.getAttribute('data-abrir-modal'));
+    if (modal) modal.classList.add('abierto');
+  });
+});
+document.querySelectorAll('.modal-fondo').forEach(function(modal){
+  modal.addEventListener('click', function(e){
+    if (e.target === modal) modal.classList.remove('abierto');
+  });
+});
+</script>
+
+<script>
+// Alertas de error en la misma ventana: si un campo va vacio, sin llenar
+// (Escribir...) o con monto negativo, sale la ventana emergente de error
+// en vez de avanzar a otra pantalla.
+(function(){
+  var fondo = document.createElement('div');
+  fondo.className = 'modal-fondo';
+  fondo.id = 'modal-error';
+  fondo.innerHTML = '<section class="aviso">' +
+    '<div class="circulo alerta">!</div>' +
+    '<h3 id="modal-error-titulo">Datos incorrectos o incompletos</h3>' +
+    '<p>Se marcan los campos faltantes.</p>' +
+    '<div class="botones"><a class="btn" href="#" id="modal-error-cerrar">Corregir datos</a></div>' +
+    '</section>';
+  document.body.appendChild(fondo);
+  fondo.addEventListener('click', function(e){
+    if (e.target === fondo) fondo.classList.remove('abierto');
+  });
+  document.getElementById('modal-error-cerrar').addEventListener('click', function(e){
+    e.preventDefault();
+    fondo.classList.remove('abierto');
+  });
+  function hayError(){
+    var campos = document.querySelectorAll('.tarjeta input, .tarjeta-acceso input');
+    for (var i = 0; i < campos.length; i++) {
+      var valor = campos[i].value.trim();
+      if (valor === '' || valor === 'Escribir…' || /^\-\d/.test(valor)) return true;
+    }
+    return false;
+  }
+  document.querySelectorAll('a.btn, a.btn-grande').forEach(function(boton){
+    boton.addEventListener('click', function(e){
+      if (hayError()) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        document.querySelectorAll('.modal-fondo.abierto').forEach(function(m){
+          m.classList.remove('abierto');
+        });
+        fondo.classList.add('abierto');
+      }
+    }, true);
+  });
+})();
 </script>
 </body>
 </html>

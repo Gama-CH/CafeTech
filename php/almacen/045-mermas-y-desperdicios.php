@@ -128,6 +128,10 @@ tr.seleccionada td{background:#fdf3d7;box-shadow:inset 4px 0 0 #f5a800}
 .estado.activo{background:#e8f6ee;color:#1e8449}
 .total-reporte{font-size:14px;font-weight:bold;color:#1d3f68;margin:16px 0 6px}
 .filtros{font-size:11px;color:#7a8699;margin-top:12px}
+
+.modal-fondo{display:none;position:fixed;inset:0;background:rgba(90,105,130,.55);z-index:50;align-items:center;justify-content:center;padding:24px}
+.modal-fondo.abierto{display:flex}
+.modal-fondo .aviso{min-height:0;max-width:420px}
 </style>
 </head>
 <body>
@@ -150,7 +154,7 @@ tr.seleccionada td{background:#fdf3d7;box-shadow:inset 4px 0 0 #f5a800}
       <div><h2>Mermas y Desperdicios</h2><small>Cafetería escolar · TESCo</small></div>
       <div class="rol"><div class="avatar">A</div>Almacén y cocina</div>
     </header>
-    <main class="contenido"><section class="tarjeta"><table><tr><th>Insumo</th><th>Cantidad</th><th>Motivo</th><th>Fecha</th><th>Usuario</th></tr><tr class="seleccionada"><td>Leche</td><td>1L</td><td>Caducidad</td><td>14/12/2026</td><td>almacen01</td></tr></table><p class="filtros">Filtros: fecha desde / hasta · insumo · motivo</p><p class="filtros">La fila resaltada es la seleccionada.</p><div class="acciones"><a class="btn" href="046-edicion-de-merma.php">Modificar</a><a class="btn-secundario" href="066-mermas-y-desperdicios.php">Generar reporte de mermas acumuladas</a></div></section></main>
+    <main class="contenido"><section class="tarjeta"><table><tr><th>Insumo</th><th>Cantidad</th><th>Motivo</th><th>Fecha</th><th>Usuario</th></tr><tr class="seleccionada"><td>Leche</td><td>1L</td><td>Caducidad</td><td>14/12/2026</td><td>almacen01</td></tr></table><p class="filtros">Filtros: fecha desde / hasta · insumo · motivo</p><p class="filtros">La fila resaltada es la seleccionada.</p><div class="acciones"><a class="btn" href="046-edicion-de-merma.php">Modificar</a><a class="btn-secundario" href="067-reporte-de-mermas-acumuladas.php">Generar reporte de mermas acumuladas</a></div></section></main>
     <footer class="pie">INTERFAZ 045 · R8, R11 R8 FN 10–11 · R11 FN 8–10</footer>
   </div>
 </div>
@@ -178,6 +182,51 @@ if (menos && mas && cantidad) {
     cantidad.textContent = parseInt(cantidad.textContent, 10) + 1;
   });
 }
+</script>
+
+<script>
+// Alertas de error en la misma ventana: si un campo va vacio, sin llenar
+// (Escribir...) o con monto negativo, sale la ventana emergente de error
+// en vez de avanzar a otra pantalla.
+(function(){
+  var fondo = document.createElement('div');
+  fondo.className = 'modal-fondo';
+  fondo.id = 'modal-error';
+  fondo.innerHTML = '<section class="aviso">' +
+    '<div class="circulo alerta">!</div>' +
+    '<h3 id="modal-error-titulo">Datos incorrectos o incompletos</h3>' +
+    '<p>Se marcan los campos faltantes.</p>' +
+    '<div class="botones"><a class="btn" href="#" id="modal-error-cerrar">Corregir datos</a></div>' +
+    '</section>';
+  document.body.appendChild(fondo);
+  fondo.addEventListener('click', function(e){
+    if (e.target === fondo) fondo.classList.remove('abierto');
+  });
+  document.getElementById('modal-error-cerrar').addEventListener('click', function(e){
+    e.preventDefault();
+    fondo.classList.remove('abierto');
+  });
+  function hayError(){
+    var campos = document.querySelectorAll('.tarjeta input, .tarjeta-acceso input');
+    for (var i = 0; i < campos.length; i++) {
+      var valor = campos[i].value.trim();
+      if (valor === '' || valor === 'Escribir…' || /^\-\d/.test(valor)) return true;
+    }
+    return false;
+  }
+  document.querySelectorAll('a.btn, a.btn-grande').forEach(function(boton){
+    boton.addEventListener('click', function(e){
+      if (hayError()) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        document.querySelectorAll('.modal-fondo.abierto').forEach(function(m){
+          m.classList.remove('abierto');
+        });
+        fondo.classList.add('abierto');
+      }
+    }, true);
+  });
+})();
 </script>
 </body>
 </html>

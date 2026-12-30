@@ -132,6 +132,11 @@ tr.seleccionada td{background:#fdf3d7;box-shadow:inset 4px 0 0 #f5a800}
 .rejilla-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .estado.pendiente{background:#fdf3e0;color:#b97a06}
 .estado.faltante{background:#fdecea;color:#c0392b}
+
+/* ===== Ventana emergente de aviso ===== */
+.modal-fondo{display:none;position:fixed;inset:0;background:rgba(90,105,130,.55);z-index:50;align-items:center;justify-content:center;padding:24px}
+.modal-fondo.abierto{display:flex}
+.modal-fondo .aviso{min-height:0;max-width:420px}
 </style>
 </head>
 <body>
@@ -156,7 +161,7 @@ tr.seleccionada td{background:#fdf3d7;box-shadow:inset 4px 0 0 #f5a800}
       <div><h2>Alta de Proveedor</h2><small>Cafetería escolar · TESCo</small></div>
       <div class="rol"><div class="avatar">G</div>Gerente / Administrador</div>
     </header>
-    <main class="contenido"><section class="tarjeta"><div class="fila"><div class="campo"><label>Nombre</label><input type="text" value="Distribuidora escolar"></div><div class="campo"><label>Contacto</label><input type="text" value="Ana López"></div></div><div class="fila"><div class="campo"><label>Teléfono</label><input type="text" value="5512345678"></div><div class="campo"><label>Correo electrónico</label><input type="text" value="contacto@ejemplo.mx"></div></div><div class="campo"><label>Dirección</label><input type="text" value="Calle 1"></div><a class="btn" href="078-proveedor-registrado-exitosamente.php">Registrar</a></section></main>
+    <main class="contenido"><section class="tarjeta"><div class="fila"><div class="campo"><label>Nombre</label><input type="text" value="Distribuidora escolar"></div><div class="campo"><label>Contacto</label><input type="text" value="Ana López"></div></div><div class="fila"><div class="campo"><label>Teléfono</label><input type="text" value="5512345678"></div><div class="campo"><label>Correo electrónico</label><input type="text" value="contacto@ejemplo.mx"></div></div><div class="campo"><label>Dirección</label><input type="text" value="Calle 1"></div><a class="btn" href="#" data-abrir-modal="modal-078">Registrar</a></section></main>
     <footer class="pie">INTERFAZ 077 · R12 FN 12–13</footer>
   </div>
 </div>
@@ -184,6 +189,74 @@ if (menos && mas && cantidad) {
     cantidad.textContent = parseInt(cantidad.textContent, 10) + 1;
   });
 }
+</script>
+<div class="modal-fondo" id="modal-078"><section class="aviso">
+      <div class="circulo exito">✓</div>
+      <h3>Proveedor registrado exitosamente</h3>
+      
+      <div class="botones"><a class="btn" href="076-proveedores.php">Aceptar</a></div>
+    </section></div>
+
+<script>
+// Ventanas emergentes: los mensajes de aviso se muestran sobre la misma
+// pantalla, sin abrir otra pagina.
+document.querySelectorAll('[data-abrir-modal]').forEach(function(boton){
+  boton.addEventListener('click', function(e){
+    e.preventDefault();
+    var modal = document.getElementById(boton.getAttribute('data-abrir-modal'));
+    if (modal) modal.classList.add('abierto');
+  });
+});
+document.querySelectorAll('.modal-fondo').forEach(function(modal){
+  modal.addEventListener('click', function(e){
+    if (e.target === modal) modal.classList.remove('abierto');
+  });
+});
+</script>
+
+<script>
+// Alertas de error en la misma ventana: si un campo va vacio, sin llenar
+// (Escribir...) o con monto negativo, sale la ventana emergente de error
+// en vez de avanzar a otra pantalla.
+(function(){
+  var fondo = document.createElement('div');
+  fondo.className = 'modal-fondo';
+  fondo.id = 'modal-error';
+  fondo.innerHTML = '<section class="aviso">' +
+    '<div class="circulo alerta">!</div>' +
+    '<h3 id="modal-error-titulo">Datos incorrectos o incompletos</h3>' +
+    '<p>Se marcan los campos faltantes.</p>' +
+    '<div class="botones"><a class="btn" href="#" id="modal-error-cerrar">Corregir datos</a></div>' +
+    '</section>';
+  document.body.appendChild(fondo);
+  fondo.addEventListener('click', function(e){
+    if (e.target === fondo) fondo.classList.remove('abierto');
+  });
+  document.getElementById('modal-error-cerrar').addEventListener('click', function(e){
+    e.preventDefault();
+    fondo.classList.remove('abierto');
+  });
+  function hayError(){
+    var campos = document.querySelectorAll('.tarjeta input, .tarjeta-acceso input');
+    for (var i = 0; i < campos.length; i++) {
+      var valor = campos[i].value.trim();
+      if (valor === '' || valor === 'Escribir…' || /^\-\d/.test(valor)) return true;
+    }
+    return false;
+  }
+  document.querySelectorAll('a.btn, a.btn-grande').forEach(function(boton){
+    boton.addEventListener('click', function(e){
+      if (hayError()) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        document.querySelectorAll('.modal-fondo.abierto').forEach(function(m){
+          m.classList.remove('abierto');
+        });
+        fondo.classList.add('abierto');
+      }
+    }, true);
+  });
+})();
 </script>
 </body>
 </html>
