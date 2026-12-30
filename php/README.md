@@ -22,3 +22,22 @@ de datos): el acceso no valida usuario ni contraseña, solo navega.
 
 Copia la carpeta `cafetech-php` en `htdocs` de XAMPP y abre
 `http://localhost/cafetech-php/`.
+
+## Estructura de carpetas
+
+```
+cafetech-php/
+├── index.php                  (acceso al sistema)
+├── 001-acceso-al-sistema.php
+├── cajero/                    (13 interfaces)
+├── almacen/                   (11 interfaces)
+├── gerente/                   (16 interfaces)
+└── assets/
+    ├── css/
+    │   └── estilos.css        (todos los estilos)
+    └── js/
+        └── emergentes.js      (ventanas emergentes y alertas)
+```
+
+Cada `.php` trae solo su HTML y enlaza el CSS y el JS de `assets/`,
+para que el código no se vea amontonado.
